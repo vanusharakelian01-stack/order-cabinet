@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Заявка № 853933. Кабинет покупателя</title>
+    <meta name="description" content="Статус заявки, подобранные товары и счёт. Учебный прототип.">
+    <meta name="robots" content="noindex">
+    <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+    <link rel="preload" href="assets/golos-text-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="src/app.js"></script>
+  </head>
+  <body>
+    <aside class="demo" aria-label="Переключатель состояний прототипа">
+      <p>Прототип. Выберите состояние заявки:</p>
+      <div class="demo__states" id="demo"></div>
+    </aside>
+
+    <p class="error" id="error" role="alert" hidden>
+      Не удалось загрузить заявку. Обновите страницу. Если не поможет, напишите вашему менеджеру.
+    </p>
+
+    <main id="page">
+      <header class="head">
+        <h1 id="number">Заявка</h1>
+        <p id="buyer"></p>
+      </header>
+
+      <div class="top">
+        <section class="status" id="status" tabindex="-1" aria-live="polite" aria-label="Что сейчас с заявкой"></section>
+        <section class="money" id="money" aria-label="Сумма и счёт"></section>
+        <ol class="pipe" id="pipe" aria-label="Этапы обработки заявки"></ol>
+      </div>
+
+      <section class="goods" aria-labelledby="goods-title">
+        <div class="goods__head">
+          <h2 id="goods-title">Товары</h2>
+          <p id="items-count"></p>
+        </div>
+        <div class="goods__columns" aria-hidden="true">
+          <span></span><span>Вы просили</span><span>Мы предлагаем</span><span>Кол-во</span><span>Цена</span><span>Сумма</span>
+        </div>
+        <ol class="items" id="items"></ol>
+      </section>
+
+      <section class="payer" aria-labelledby="payer-title">
+        <h2 id="payer-title">Плательщик</h2>
+        <dl id="payer"></dl>
+        <p class="payer__note" id="payer-note"></p>
+      </section>
+    </main>
+
+    <noscript><p class="error">Для работы кабинета включите JavaScript в браузере.</p></noscript>
+  </body>
+</html>
